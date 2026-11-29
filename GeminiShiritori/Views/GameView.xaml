@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="GeminiShiritori.Views.GameView">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
+        <Grid ColumnDefinitions="*,Auto">
+            <Label Text="Shiritori" FontSize="30" FontAttributes="Bold" TextColor="#15384A" VerticalOptions="Center" />
+            <Button Grid.Column="1" Text="Menu" Command="{Binding BackToTitleCommand}" BackgroundColor="#5A8EAA" />
+        </Grid>
+        <Border Grid.Row="1" BackgroundColor="#EAF7FB" Padding="14" Stroke="#B7DDE8" StrokeShape="RoundRectangle 16">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="{Binding RequiredLetterText}" FontSize="16" FontAttributes="Bold" TextColor="#087F9B" />
+                <Label Text="{Binding GameStateText}" TextColor="#426477" />
+            </VerticalStackLayout>
+        </Border>
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Spacing="12">
+                <Border BackgroundColor="#F5FFFFFF" Padding="14" Stroke="#B7DDE8" StrokeShape="RoundRectangle 18">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Word chain" FontSize="20" FontAttributes="Bold" TextColor="#15384A" />
+                        <CollectionView ItemsSource="{Binding Turns}" HeightRequest="220">
+                            <CollectionView.EmptyView><Label Text="Your first word can be anything." TextColor="#78909C" Margin="4,12" /></CollectionView.EmptyView>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="4">
+                                        <Label Text="{Binding Number}" TextColor="#78909C" VerticalOptions="Center" />
+                                        <Label Grid.Column="1" Text="{Binding Word}" FontAttributes="Bold" TextColor="#15384A" Margin="8,0" />
+                                        <Label Grid.Column="2" Text="{Binding Player}" TextColor="#087F9B" FontSize="12" VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+                <Border BackgroundColor="#F5FFFFFF" Padding="14" Stroke="#B7DDE8" StrokeShape="RoundRectangle 18">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Gemini's last response" FontSize="20" FontAttributes="Bold" TextColor="#15384A" />
+                        <Label Text="{Binding LastResponse}" TextColor="#294D5E" FontSize="16" />
+                        <Label Text="{Binding StatusMessage}" TextColor="#087F9B" FontSize="12" />
+                        <Entry Text="{Binding PlayerInput}" Placeholder="Type here…" IsEnabled="{Binding IsInputEnabled}" ReturnType="Send" />
+                        <Button Text="Send" Command="{Binding SendCommand}" IsEnabled="{Binding CanSend}" />
+                        <Button Text="New game" Command="{Binding NewGameCommand}" BackgroundColor="#5A8EAA" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+        <Label Grid.Row="3" Text="Words must be English words using letters only. Do not repeat a word." FontSize="12" TextColor="#426477" HorizontalTextAlignment="Center" />
+    </Grid>
+</ContentView>

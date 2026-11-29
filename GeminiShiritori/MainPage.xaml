@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:GeminiShiritori.Views"
+             x:Class="GeminiShiritori.MainPage"
+             Title="Shiritori" BackgroundColor="#DDF1F6">
+    <Grid>
+        <Image Source="background.png" Aspect="AspectFill" Opacity="0.25" />
+        <Grid Padding="16">
+            <views:TitleView IsVisible="{Binding IsTitleVisible}" />
+            <views:RulesView IsVisible="{Binding IsRulesVisible}" />
+            <views:GameView IsVisible="{Binding IsGameVisible}" />
+            <views:ScoreHistoryView IsVisible="{Binding IsScoresVisible}" />
+        </Grid>
+    </Grid>
+</ContentPage>

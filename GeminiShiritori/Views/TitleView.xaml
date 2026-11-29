@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GeminiShiritori.Views.TitleView">
+    <ScrollView>
+        <Border BackgroundColor="#F5FFFFFF" Stroke="#B7DDE8" StrokeThickness="1" Padding="28" StrokeShape="RoundRectangle 28" HorizontalOptions="Center" VerticalOptions="Center" MaximumWidthRequest="680">
+            <VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+                <Label Text="しりとり" FontSize="28" TextColor="#087F9B" HorizontalTextAlignment="Center" />
+                <Label Text="Shiritori" FontSize="48" FontAttributes="Bold" TextColor="#15384A" HorizontalTextAlignment="Center" />
+                <Label Text="A word-chain game with Gemini" FontSize="17" TextColor="#426477" HorizontalTextAlignment="Center" />
+                <Button Text="Play" Command="{Binding PlayCommand}" WidthRequest="280" />
+                <Button Text="Learn the rules" Command="{Binding LearnRulesCommand}" BackgroundColor="#319DB3" WidthRequest="280" />
+                <Button Text="Score history" Command="{Binding ShowScoresCommand}" BackgroundColor="#5A8EAA" WidthRequest="280" />
+                <Label Text="Gemini API key (saved securely on this device)" FontSize="12" TextColor="#426477" />
+                <Entry Text="{Binding ApiKeyInput}" Placeholder="Paste your Gemini API key" IsPassword="True" WidthRequest="280" />
+                <Button Text="Save API key" Command="{Binding SaveApiKeyCommand}" BackgroundColor="#426477" WidthRequest="280" />
+                <Label Text="{Binding ApiKeyStatus}" FontSize="12" TextColor="#426477" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Border>
+    </ScrollView>
+</ContentView>
